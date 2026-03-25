@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: content-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: #000;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+button {
+    --glow-color: rgb(217, 176, 255);
+    --glow-spread-color: rgba(191, 123, 255, 0.781);
+    --enhanced-glow-color: rgb(231, 206, 255);
+    --btn-color: rgb(100, 61, 136);
+    border: 0.25em solid var(--btn-color);
+    padding: 1em 3em;
+    color: var(--btn-color);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #111;
+    border-radius: 1em;
+    outline: none;
+    position: relative;
+    transition: all 0.3s;
+}
+
+button::after {
+    pointer-events: none;
+    content: "";
+    position: absolute;
+    top: 120%;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: var(--glow-spread-color);
+    opacity: 0;
+    filter: blur(2em);
+    transition: 0.3s;
+    transform: perspective(1.5em) rotateX(35deg) scale(1, 0.6);
+}
+
+button.ativo::after {
+    opacity: 0.6;
+}
+
+button:hover::after {
+    opacity: 1;
+}
+
+
+button:hover {
+    color: var(--btn-color);
+    border: 0.25em solid var(--glow-color);
+    background-color: var(--glow-color);
+    box-shadow: 0 0 1em 0.25em var(--glow-color),
+    0 0 4em 2em var(--glow-spread-color),
+    inset 0 0 0.75em 0.25em var(--glow-color);
+}
+
+.ativo {
+    border: 0.25em solid var(--glow-color);
+    color: var(--glow-color);
+    background-color: var(--btn-color);
+    box-shadow: 0 0 1em 0.25em var(--glow-color),
+                0 0 4em 1em var(--glow-spread-color),
+                inset 0 0 0.74em 0.25em var(--glow-color);
+    text-shadow: 0 0 0.5em var(--glow-color);
+}
